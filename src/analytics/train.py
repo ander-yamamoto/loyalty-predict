@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import mlflow
 
 mlflow.set_tracking_uri("http://localhost:5000")
-mlflow.set_experiment(experiment_id=362674792473335685)
+mlflow.set_experiment(experiment_id=209123531335124113)
 
 from sklearn import model_selection
 from sklearn import pipeline
@@ -127,13 +127,21 @@ imput_1000 = imputation.ArbitraryNumberImputer(
 
 onehot = encoding.OneHotEncoder(variables=cat_features)
 
-# MODEL - ALGORITMO
+# # MODEL - ALGORITMO
 
+
+# Teste com Random Forest
+# model = ensemble.RandomForestClassifier(
+#     random_state=42,)
+# params = {
+#     "n_estimators": [100,200,400,500,1000],
+#     "min_samples_leaf": [10,20,30,50,75,100]}
+
+
+# Teste com AdaBoost
 model = ensemble.AdaBoostClassifier(
-    random_state=42,
-    
+    random_state=42,   
 )
-
 params = {
     "n_estimators": [100,200,400,500,1000],
     "learning_rate": [0.001, 0.01, 0.05, 0.1, 0.2, 0.5, 0.9, 0.99],
